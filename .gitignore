@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+*.iml
+.gradle/
+build/
+out/
+# The game distribution is supplied separately with the assignment.
+/heroes/assets/
+/heroes/Heroes Battle-1.0.0.jar

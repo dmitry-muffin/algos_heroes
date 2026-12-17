@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+def gameJar = files('heroes/Heroes Battle-1.0.0.jar')
+sourceSets.main.java.srcDirs = ['heroes_student_task/src']
+sourceSets.test.java.srcDirs = ['heroes_student_task/test']
+
+dependencies {
+    compileOnly files('heroes_student_task/libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+    testCompileOnly gameJar
+}
+
+jar {
+    archiveFileName = 'obf.jar'
+    destinationDirectory = layout.projectDirectory.dir('heroes/jars')
+}
+
+tasks.register('verifyGame', JavaExec) {
+    dependsOn jar, testClasses
+    workingDir = file('heroes')
+    // Implementations must be discovered in jars/, just as during game startup.
+    classpath = files(sourceSets.test.output, gameJar)
+    mainClass = 'HeroesChecks'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+check.dependsOn verifyGame
